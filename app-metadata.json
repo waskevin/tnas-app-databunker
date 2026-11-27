@@ -1,8 +1,8 @@
 {
   "name": "Databunker",
   "source": "https://databunker.org/",
-  "docker_image": "securitybunker/databunker:0.8.38",
-  "version": "0.8.38",
+  "docker_image": "securitybunker/databunker:0.8.40",
+  "version": "0.8.40",
   "repository": "https://github.com/waskevin/tnas-app-databunker",
   "architectures": [
     "linux/amd64",

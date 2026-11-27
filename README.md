@@ -7,7 +7,7 @@ TOS 应用仓库说明：Databunker 的容器化部署与应用中心打包准�
 Databunker 是一个可在自有 NAS 上运行的容器应用。
 
 - 上游项目：https://databunker.org/
-- Docker 镜像：securitybunker/databunker:0.8.38
+- Docker 镜像：securitybunker/databunker:0.8.40
 - 项目仓库：https://github.com/waskevin/tnas-app-databunker
 
 ## 双架构支持
@@ -17,12 +17,12 @@ Databunker 是一个可在自有 NAS 上运行的容器应用。
 - linux/amd64（x86_64）
 - linux/arm64（aarch64）
 
-镜像版本固定为 0.8.38，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
+镜像版本固定为 0.8.40，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
 
 ## Docker 运行示例
 
 ```bash
-docker run -d --name databunker --restart unless-stopped -e TZ=Asia/Shanghai securitybunker/databunker:0.8.38
+docker run -d --name databunker --restart unless-stopped -e TZ=Asia/Shanghai -p 3000:3000 securitybunker/databunker:0.8.40
 ```
 
 如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
