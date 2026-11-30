@@ -1,10 +1,10 @@
 # Databunker for TerraMaster TOS
 
-Databunker  是面向 TerraMaster TOS 的应用说明与部署文档。
+Databunker 是面向 TerraMaster TOS 的安全个人数据存储 API 与管理界面说明。
 
 ## 应用简介
 
-Databunker 是一个可在自有 NAS 上运行的容器应用。
+Databunker 是一个可在自有 NAS 上运行的安全个人数据令牌化与存储服务。
 
 - 上游项目：https://databunker.org/
 - Docker 镜像：securitybunker/databunker:0.8.40
@@ -22,14 +22,14 @@ Databunker 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name databunker --restart unless-stopped -e TZ=Asia/Shanghai -p 3000:3000 securitybunker/databunker:0.8.40
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+API 与管理界面映射到 NAS 宿主端口 `10621`（容器端口 `3000`）。
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
+- 数据目录通过 `./data:/databunker/data` 持久化到 NAS。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 
